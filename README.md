@@ -1,12 +1,25 @@
 # DeadlineBro
 
-**v0.1.0-beta.1** · Local preview · Python 3.13
+**v0.1.0-beta.2** · Local preview · Python 3.13
 
 Type a task or paste a notice, confirm the details and get reminders in your terminal. If you only know part of the deadline, save what you have and fill in the rest later.
 
 This beta is a single-user simulator. It has no live WhatsApp connection or hosted service. Keep it open for alerts. Times use India Standard Time.
 
-## Try it in a minute
+## Can you break DeadlineBro?
+
+**[Download the single-file challenge](https://github.com/abhinavansh18/DeadlineBro/releases/download/v0.1.0-beta.2/DeadlineBro.pyz)** � [Share a public result](https://github.com/abhinavansh18/DeadlineBro/issues/new?template=beta.md)
+
+1. With Python 3.13 installed, open a terminal in the download folder. No Git, Docker, account or extra packages needed to play.
+2. Run `python DeadlineBro.pyz` (Windows also supports `py DeadlineBro.pyz`, macOS/Linux commonly use `python3 DeadlineBro.pyz`).
+3. Watch five examples, then type a made-up task in your own words. Try correcting the bot. Type `/finish` and choose a rating.
+4. Review the printed report. DM it to the LinkedIn post author or [open a public GitHub issue](https://github.com/abhinavansh18/DeadlineBro/issues/new?template=beta.md). A GitHub account is needed to post an issue. Tell me what you expected and what happened, using fictional details.
+
+The five checks use a fixed date. Your round uses current IST and tests chat only. Use the regular simulator below to try the reminder timer. The report contains the challenge version, OS family, Python version, built-in results and your rating. Your typed conversation is excluded. Nothing uploads automatically. The first run writes `deadlinebro-report.txt` in the current folder. On repeat runs copy the new terminal report because existing files are preserved.
+
+From a source checkout, use `python challenge.py` or rebuild the downloadable file with `python build_challenge.py`. Add `--checks-only` to the challenge command for a noninteractive run.
+
+## Try the full local simulator
 
 Run these commands with Python 3.13 and Git installed. The simulator needs no additional Python packages.
 

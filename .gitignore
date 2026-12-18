@@ -10,3 +10,5 @@ ml/*.local.json*
 *.log
 *.local.*
 ml/synthetic-v1/*.jsonl
+deadlinebro-report.txt
+DeadlineBro.pyz

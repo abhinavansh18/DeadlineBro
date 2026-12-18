@@ -6,7 +6,7 @@ COPY bot.py everyday.py runtime.py workflow.py campus.py simulator.py model.py .
 USER 10001:10001
 
 FROM base AS checks
-COPY test_*.py intent.json ./
+COPY challenge.py test_*.py intent.json ./
 WORKDIR /tmp
 RUN python -m unittest discover -s /app && touch /tmp/verified
 

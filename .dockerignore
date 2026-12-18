@@ -9,3 +9,4 @@
 !intent.json
 !test_*.py
 !Dockerfile
+!challenge.py
