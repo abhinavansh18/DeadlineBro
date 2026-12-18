@@ -7,7 +7,10 @@ from importlib.metadata import version
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from crf import MODEL, features, spans
+if __package__:
+    from .crf import MODEL, features, spans
+else:
+    from crf import MODEL, features, spans
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT/'synthetic-v1'

@@ -1,7 +1,10 @@
 """Feature schema v1. Only raw text and line boundaries are visible at prediction."""
 import re
 from pathlib import Path
-from annotate import TOKEN
+if __package__:
+    from .annotate import TOKEN
+else:
+    from annotate import TOKEN
 
 MODEL = Path(__file__).with_name('deadline-v1.crfsuite')
 

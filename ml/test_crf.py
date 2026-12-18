@@ -1,6 +1,10 @@
 import unittest
-from crf import features, spans, extract, tokens
-from train_crf import score
+if __package__:
+    from .crf import features, spans, extract, tokens
+    from .train_crf import score
+else:
+    from crf import features, spans, extract, tokens
+    from train_crf import score
 
 
 class CrfTest(unittest.TestCase):

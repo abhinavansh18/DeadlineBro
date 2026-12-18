@@ -1,6 +1,6 @@
 # DeadlineBro
 
-**v0.1.0-beta.2** · Local preview · Python 3.13
+**v0.1.0-beta.3** - Local preview - Python 3.13
 
 Type a task or paste a notice, confirm the details and get reminders in your terminal. If you only know part of the deadline, save what you have and fill in the rest later.
 
@@ -8,16 +8,28 @@ This beta is a single-user simulator. It has no live WhatsApp connection or host
 
 ## Can you break DeadlineBro?
 
-**[Download the single-file challenge](https://github.com/abhinavansh18/DeadlineBro/releases/download/v0.1.0-beta.2/DeadlineBro.pyz)** � [Share a public result](https://github.com/abhinavansh18/DeadlineBro/issues/new?template=beta.md)
+**[Download the single-file challenge](https://github.com/abhinavansh18/DeadlineBro/releases/download/v0.1.0-beta.3/DeadlineBro.pyz)** - [Share a public result](https://github.com/abhinavansh18/DeadlineBro/issues/new?template=beta.md)
 
 1. With Python 3.13 installed, open a terminal in the download folder. No Git, Docker, account or extra packages needed to play.
 2. Run `python DeadlineBro.pyz` (Windows also supports `py DeadlineBro.pyz`, macOS/Linux commonly use `python3 DeadlineBro.pyz`).
-3. Watch five examples, then type a made-up task in your own words. Try correcting the bot. Type `/finish` and choose a rating.
+3. Watch six examples, then type a made-up task in your own words. Try correcting the bot. Type `/finish` and choose a rating.
 4. Review the printed report. DM it to the LinkedIn post author or [open a public GitHub issue](https://github.com/abhinavansh18/DeadlineBro/issues/new?template=beta.md). A GitHub account is needed to post an issue. Tell me what you expected and what happened, using fictional details.
 
-The five checks use a fixed date. Your round uses current IST and tests chat only. Use the regular simulator below to try the reminder timer. The report contains the challenge version, OS family, Python version, built-in results and your rating. Your typed conversation is excluded. Nothing uploads automatically. The first run writes `deadlinebro-report.txt` in the current folder. On repeat runs copy the new terminal report because existing files are preserved.
+The six checks use a fixed date. Your round uses current IST and checks reminders on input. Use /advance 5 to simulate five minutes or the full simulator for idle checks. The report contains the challenge version, engine status, OS family, Python version, built-in results and your rating. Your typed conversation is excluded. Nothing uploads automatically. The first run writes `deadlinebro-report.txt` in the current folder. On repeat runs copy the new terminal report because existing files are preserved.
 
 From a source checkout, use `python challenge.py` or rebuild the downloadable file with `python build_challenge.py`. Add `--checks-only` to the challenge command for a noninteractive run.
+
+## Test the hybrid bot
+
+Type `engine` to check that the trained CRF model loaded. Try this fictional notice.
+
+~~~text
+Submit ECE302 worksheet 2 by tomorrow at 5 pm
+yes
+pending
+~~~
+
+The model suggests the course and worksheet. Rules calculate the deadline and ask you to confirm. Type `edit subject` before confirming to correct a guess. Personal tasks retain your wording. Batch notices and multi-task scheduling use dedicated rules. If the weights are missing or invalid the bot reports rules-only fallback. The first built-in check requires the CRF.
 
 ## Try the full local simulator
 
@@ -60,7 +72,7 @@ Use /exit to quit. Demo data disappears on exit. Run python -B bot.py without --
 
 ## Limits and privacy
 
-Check each preview. Parsing uses rules and can miss dates, especially in older forwarded notices. Repeating schedules are unsupported. Timed deadlines have 24-hour and 2-hour reminder windows. A task added inside the final two hours alerts at its due time instead. Incomplete tasks get a combined check-in from the next day at 6 PM. Alerts can be missed when the program is closed.
+Check each preview. Parsing can miss dates, especially in older forwarded notices. Repeating schedules are unsupported. Timed deadlines have 24-hour and 2-hour reminder windows. A task added inside the final two hours alerts at its due time instead. Incomplete tasks get a combined check-in from the next day at 6 PM. Alerts can be missed when the program is closed.
 
 Persistent mode stores unencrypted data on your computer. Use fictional examples on shared devices. Personal inputs are not sent for training. Please use made-up examples in public bug reports.
 
@@ -73,7 +85,7 @@ docker build -t deadlinebro:local .
 docker run --rm -it --network none --read-only --cap-drop ALL deadlinebro:local
 ~~~
 
-The Docker build runs the app tests. The optional CRF experiment is separate from the running bot. See the [local guide](docs/local-guide.md) for storage, synthetic data generation and model evaluation. Private campus examples are excluded.
+The Docker build runs the app tests. The same portable model is included in the simulator, container and challenge. See the [local guide](docs/local-guide.md) for storage, synthetic data generation and model evaluation. Private campus examples are excluded.
 
 ## Beta feedback
 

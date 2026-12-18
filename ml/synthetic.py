@@ -7,8 +7,12 @@ from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
 
-from annotate import convert
-from frames import FRAMES, LINKS
+if __package__:
+    from .annotate import convert
+    from .frames import FRAMES, LINKS
+else:
+    from annotate import convert
+    from frames import FRAMES, LINKS
 
 SEED = 18122026
 SPLITS = {'train': (160, (0,1,2)), 'validation': (20,(3,)), 'test': (20,(4,))}

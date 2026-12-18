@@ -1,11 +1,12 @@
 import json
 import runtime
+import hybrid
 import re
 import sqlite3
 from datetime import datetime, timedelta
 from everyday import (FIELDS, academic, guidance, manual, normalize, relative_alarm,
                       shared_day_cards, starts_task)
-from model import IST, extract, TIME
+from model import IST, TIME
 from campus import BATCH, campus_cards
 from workflow import Draft, due_at, missing, summary
 
@@ -58,6 +59,8 @@ class Bot:
     def handle(self, owner, text, now):
         cmd = text.lower()
         run = self.db.execute
+        if cmd=='engine':
+            return hybrid.status()
         if cmd in ('help','hi','hello','start','/start'):
             return HELP
         if cmd in ('delete','done','update'):
@@ -215,12 +218,13 @@ class Bot:
                 previews = '\n'.join(f'{i}. {summary(card)}' for i,card in enumerate(cards,1))
                 return previews+f'\nReply {action}, save 1 or another number. Fill gaps with update ID.'
             if cards:
-                fields = cards[0]
-            elif academic(text,subjects) or re.search(r'\b(cancel\w*|marks|results?|extended|postpon\w*)\b',text,re.I):
-                fields = extract(text,now,subjects)
-            else:
-                fields = manual(text,now)
-            return self.preview(owner,fields,now,subjects)
+                return self.preview(owner,cards[0],now,subjects)
+            guarded = re.search(r'\b(cancel\w*|marks|results?|extended|postpon\w*)\b',text,re.I)
+            fields,used = hybrid.resolve(text,now,subjects,academic(text,subjects) or guarded)
+            preview = self.preview(owner,fields,now,subjects)
+            if used and owner in self.drafts:
+                return 'CRF suggested '+', '.join(used)+'. Please check.\n'+preview
+            return preview
         except ValueError as error:
             return str(error)+(' '+draft.prompt() if owner in self.drafts else '')
 

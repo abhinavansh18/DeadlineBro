@@ -1,16 +1,20 @@
 """DeadlineBro public beta challenge. No network calls or persistent task data."""
 import sys
+import re
 import platform
 from contextlib import closing
 from datetime import datetime, timedelta
 from pathlib import Path
 
 from bot import Bot, IST
+from hybrid import status
 
-VERSION = 'v0.1.0-beta.2'
+VERSION = 'v0.1.0-beta.3'
 ISSUES = 'https://github.com/abhinavansh18/DeadlineBro/issues/new?template=beta.md'
 START = datetime(2026,12,18,17,tzinfo=IST)
 CASES = [
+    ('CRF course and worksheet', ['Submit ECE302 worksheet 2 by tomorrow at 5 pm','yes','pending'],
+     ['ECE302 worksheet 2 | 19 Dec 2026 | 17:00 IST']),
     ('Today as an answer', ['Call Mom at 8','today','pm','yes','pending'],
      ['Call Mom | 18 Dec 2026 | 20:00 IST']),
     ('Two tasks', ['Tomorrow call Jo at 9 am and buy milk at 4 pm','both','pending'],
@@ -47,6 +51,7 @@ def check_examples():
 
 def report(results,rating):
     lines = [f'DeadlineBro {VERSION} | {platform.system()} | Python {platform.python_version()}',
+             'Engine: '+status(),
              f'Built-in checks: {sum(ok for _,ok,_ in results)}/{len(results)}']
     for name,ok,output in results:
         lines.append(('PASS ' if ok else 'FAIL ')+name)
@@ -64,7 +69,8 @@ def ask(prompt,default):
 
 
 def play():
-    print('DeadlineBro | Can you break it?\nFive fictional examples use a fixed clock.')
+    print('DeadlineBro | Can you break it?\nSix fictional examples use a fixed clock.')
+    print('Engine:',status())
     results = check_examples()
     for (name,ok,output),(_,steps,_) in zip(results,CASES):
         print('\n'+('PASS' if ok else 'FAIL'),name,'|',' -> '.join(steps))
@@ -72,9 +78,11 @@ def play():
     rating = 'skip'
     if '--checks-only' not in sys.argv:
         print('\nYour turn. Use a made-up task. Try typing it the way you would text a friend.')
-        print('Example: Call the dentist tomorrow at 6')
+        print('Example: Submit Network Theory assignment 2 by tomorrow at 5 pm')
         print('Answer the bot, then type yes and pending. Type /finish to get your report.')
         print('This round uses the current time in India. Chat stays in memory.')
+        print('Type /advance 5 to simulate five minutes. Reminders are checked on input.')
+        offset = timedelta()
         bot = Bot(':memory:')
         with closing(bot.db):
             while True:
@@ -84,7 +92,12 @@ def play():
                 if not text:
                     continue
                 try:
-                    print('Bro >',bot.reply('demo',text,datetime.now(IST)))
+                    if re.fullmatch(r'/advance [0-9]{1,6}',text):
+                        offset += timedelta(minutes=int(text.split()[1]))
+                    else:
+                        print('Bro >',bot.reply('demo',text,datetime.now(IST)+offset))
+                    for notice in bot.reminders('demo',datetime.now(IST)+offset):
+                        print('Bro >',notice)
                 except Exception:
                     print('That input caused an error. Choose 5 in the feedback menu.')
                     break

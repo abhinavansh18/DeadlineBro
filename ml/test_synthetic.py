@@ -2,8 +2,12 @@ import re
 import unittest
 from collections import Counter, defaultdict
 
-from annotate import LABELS, convert
-from synthetic import generate
+if __package__:
+    from .annotate import LABELS, convert
+    from .synthetic import generate
+else:
+    from annotate import LABELS, convert
+    from synthetic import generate
 
 
 class SyntheticTests(unittest.TestCase):

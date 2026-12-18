@@ -10,3 +10,8 @@
 !test_*.py
 !Dockerfile
 !challenge.py
+!hybrid.py
+!ml/__init__.py
+!ml/annotate.py
+!ml/crf.py
+!ml/weights.json

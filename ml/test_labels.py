@@ -1,5 +1,8 @@
 import unittest
-from annotate import convert
+if __package__:
+    from .annotate import convert
+else:
+    from annotate import convert
 
 
 class Labels(unittest.TestCase):

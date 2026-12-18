@@ -18,7 +18,7 @@ Use the actual task IDs from pending. Simple everyday tasks need no academic sub
 
 Reply save to confirm the available fields immediately, even while the bot is asking a question. Later skips just one question. No fixed time turns off time follow-ups. Reply edit task, edit subject, edit date or edit time to change a preview. For an existing task use edit 1 time, enter the new value, then yes. Cancel discards the draft. Changing an exact deadline resets its reminder windows. Use update 1 to fill missing details. Academic subjects are suggested only from that local user's history. Corrections stay in the local task and personal preferences. No shared feedback dataset is created.
 
-The product name is DeadlineBro. Existing folder and named volume paths are preserved to avoid losing data. The console accepts pasted message text and has no live WhatsApp transport. Automatic parsing uses rules only. The classifier and CRF remain offline experiments.
+The product name is DeadlineBro. Existing folder and named volume paths are preserved to avoid losing data. The console accepts pasted message text and has no live WhatsApp transport. The hybrid parser uses the CRF for suggestions and rules for scheduling. The older intent classifier remains offline.
 
 ## Try a college notice
 
@@ -99,7 +99,7 @@ The generator does not read campus messages. Local development excerpts influenc
 
 ## CRF experiment v1
 
-The experimental model stays outside the simulator and Docker build. The local Python 3.13.7 environment is .venv. The pinned Windows training packages are in ml/requirements-training.txt. For a new environment, install them only after approval. Run from the project directory in PowerShell.
+The native training library stays outside the simulator and Docker build. The local Python 3.13.7 environment is .venv. The pinned Windows training packages are in ml/requirements-training.txt. For a new environment, install them only after approval. Run from the project directory in PowerShell.
 
     .\.venv\Scripts\python.exe -B ml/crf.py "Tomorrow DSDV IPCC lab internals A2 batch 10:30 to 11:30"
     .\.venv\Scripts\python.exe -B -m unittest discover -s ml
@@ -107,7 +107,7 @@ The experimental model stays outside the simulator and Docker build. The local P
 
 Run python -B ml/synthetic.py before training or benchmarking in a fresh clone. To retrain, run .\.venv\Scripts\python.exe -B ml/train_crf.py before benchmarking. This overwrites ml/deadline-v1.crfsuite and ml/metrics.json. Preserve copies first if comparing versions. Load trusted native artifacts only. Inference requires python-crfsuite and the local tokenizer but no sklearn import. Training verifies split hashes. The features use words and shapes within two tokens, case, numeric and line flags. The model selects regularization by exact validation entity F1, breaking ties by smaller file size. No test labels are used for fitting. Treat this test as a known benchmark for future iterations.
 
-On 18 December 2026, the saved 75,352-byte model reproduced its synthetic test metrics after reload. Exact spans require the correct type and both boundaries. Synthetic micro F1 was 97.13% compared with 71.93% for assigning the most common training tag per word. All entities matched in 142/200 messages. The edited campus development set yielded 47/93 correct entities out of 76 predictions, 55.62% F1 and zero fully correct messages. The 14 examples are not an independent estimate. These measurements do not assess event grouping or scheduling. Keep the existing bot unchanged until the resolver and model pass separate safety checks.
+On 18 December 2026, the saved 75,352-byte model reproduced its synthetic test metrics after reload. Exact spans require the correct type and both boundaries. Synthetic micro F1 was 97.13% compared with 71.93% for assigning the most common training tag per word. All entities matched in 142/200 messages. The edited campus development set yielded 47/93 correct entities out of 76 predictions, 55.62% F1 and zero fully correct messages. The 14 examples are not an independent estimate. These measurements do not assess event grouping or scheduling. Those metrics describe the standalone model, not the hybrid bot.
 
 A warm local CPU benchmark of 1,000 calls over 200 synthetic texts up to 193 characters measured p95 0.342 ms. A separate Windows Python inference process peaked at 17.84 MiB working set after 100 repetitions of the example above, measured via the interpreter PID with host psutil. Excludes training, bot, queues and startup of the environment. Numbers vary by machine.
 
@@ -119,3 +119,10 @@ While the bot asks for a date, today answers that question. Otherwise today list
 Weekdays use the next matching date including today. Supported examples include this Saturday, tmrw, day after tomorrow, in 3 days and 3 days from now. Evening stays a hint. For a forward-looking Hinglish instruction, kal is proposed as tomorrow and 5 baje prompts for AM or PM. Confirm the preview because these are rules and the original message might be older. Repeating schedules are unsupported.
 
 Try Tomorrow call Mom at 9 am and pick up keys at 3 pm. A leading shared day and one explicit time per clause can produce two to eight previews. Use save all, both for two, or one item number. Remind me in 30 minutes to call Mom produces a one-shot alarm based on receipt time. Confirm before it expires. The local timer must be running and skips alarms 15 minutes or more overdue. No external notifications are sent. Earlier saved tasks are unchanged.
+
+
+## Beta 3 portable inference
+
+The native CRF is the training checkpoint. ml/export_crf.py verifies its digest and exports learned transition and feature weights to ml/weights.json. hybrid.py performs Viterbi decoding with the same tokenizer and feature code. When retraining, review the printed digest before changing DIGEST and rebuilding. The exported weights have limited precision. Compare predictions with native inference before each release. For this release tags matched on 2,000 generated notices and 14 edited local examples. That verifies portability, not accuracy.
+
+Run python -B -m unittest to include app and ML tests. The Docker test stage runs app tests only. Type engine to see model status. Rules own dates, decisions and reminders. The model can fill gaps in single academic task previews. Tasks change only after confirmation.
