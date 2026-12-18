@@ -1,7 +1,8 @@
 from datetime import date, datetime, timedelta
 from dataclasses import dataclass
 import re
-from model import IST, parse_clock, parse_day, SUBJECT, TASK, DATE, RELATIVE, TIME
+from everyday import WHEN
+from model import SHORT_DAY, IST, parse_clock, parse_day, SUBJECT, TASK, DATE, RELATIVE, TIME
 
 
 def missing(f):
@@ -83,6 +84,7 @@ class Draft:
     def answer(self, text, now):
         field = self.questions[0]
         options = self.options()
+        proposed = False
         if re.fullmatch('[0-9]+',text):
             if len(text)>2 or not 1<=int(text)<=len(options):
                 raise ValueError('Choose a listed number.')
@@ -90,7 +92,7 @@ class Draft:
         if text.lower()!='later':
             candidate = self.fields.copy()
             if field=='day':
-                reply = re.fullmatch(r'(?P<day>'+DATE+'|'+RELATIVE+r')\s+(?:at\s+)?(?P<clock>'+TIME+r')',text,re.I)
+                reply = re.fullmatch(r'(?P<day>'+WHEN+r')\s+(?:at\s+)?(?P<clock>'+TIME+r')',text,re.I)
                 if reply:
                     candidate['clock'] = parse_clock(reply['clock'])
                     candidate.pop('hour_hint',None)
@@ -98,7 +100,7 @@ class Draft:
                     text = reply['day']
                 candidate.update(day=str(parse_day(text,now.date())),end='')
             elif field=='clock':
-                dates = list(re.finditer(DATE+'|'+RELATIVE,text,re.I))
+                dates = list(re.finditer(WHEN,text,re.I))
                 if dates and (len(dates)>1 or str(parse_day(dates[0][0],now.date()))!=candidate['day']):
                     raise ValueError('That date differs from the preview. Use edit date first.')
                 if text.lower()=='no fixed time':
@@ -133,7 +135,8 @@ class Draft:
                     return 'That time has passed. Pick another date, or use edit time. '+self.prompt()
                 raise ValueError('Please enter a future deadline.')
             self.fields = candidate
+            proposed = field=='day' and re.fullmatch(SHORT_DAY,text,re.I)
             if field=='day' and candidate['clock'] and 'clock' in self.questions:
                 self.questions.remove('clock')
         self.questions.pop(0)
-        return self.prompt()
+        return ('Please check the proposed year. ' if proposed else '')+self.prompt()

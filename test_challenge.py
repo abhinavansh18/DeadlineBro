@@ -4,11 +4,11 @@ from challenge import check_examples, play, report
 
 
 class ChallengeTests(unittest.TestCase):
-    def test_six_examples(self):
+    def test_eight_examples(self):
         results = check_examples()
-        self.assertEqual(6,len(results))
+        self.assertEqual(8,len(results))
         self.assertTrue(all(passed for _,passed,_ in results))
-        self.assertIn('6/6',report(results,'skip'))
+        self.assertIn('8/8',report(results,'skip'))
 
     def test_feedback_is_separate_from_private_conversation(self):
         replies = iter(['Collect PRIVATE_TOKEN tomorrow at 5pm','yes','pending','/finish','2'])
@@ -20,7 +20,7 @@ class ChallengeTests(unittest.TestCase):
     def test_error_is_counted_without_path(self):
         with patch('challenge.Bot.reply',side_effect=ValueError('PRIVATE_PATH')):
             output = report(check_examples(),'skip')
-        self.assertIn('0/6',output)
+        self.assertIn('0/8',output)
         self.assertNotIn('PRIVATE_PATH',output)
     def test_challenge_reminder(self):
         replies = iter(['Remind me in 5 minutes to stretch','yes','/advance 5','/finish','1'])

@@ -9,12 +9,16 @@ from pathlib import Path
 from bot import Bot, IST
 from hybrid import status
 
-VERSION = 'v0.1.0-beta.3'
+VERSION = 'v0.1.0-beta.4'
 ISSUES = 'https://github.com/abhinavansh18/DeadlineBro/issues/new?template=beta.md'
 START = datetime(2026,12,18,17,tzinfo=IST)
 CASES = [
     ('CRF course and worksheet', ['Submit ECE302 worksheet 2 by tomorrow at 5 pm','yes','pending'],
      ['ECE302 worksheet 2 | 19 Dec 2026 | 17:00 IST']),
+    ('Client deadline', ['Prepare AI project proposal by Monday at 4 pm','yes','pending'],
+     ['Prepare AI project proposal | 21 Dec 2026 | 16:00 IST']),
+    ('Household renewal', ['Renew home insurance by 5 January','save','pending'],
+     ['Renew home insurance | 05 Jan 2027 | time pending']),
     ('Today as an answer', ['Call Mom at 8','today','pm','yes','pending'],
      ['Call Mom | 18 Dec 2026 | 20:00 IST']),
     ('Two tasks', ['Tomorrow call Jo at 9 am and buy milk at 4 pm','both','pending'],
@@ -69,7 +73,7 @@ def ask(prompt,default):
 
 
 def play():
-    print('DeadlineBro | Can you break it?\nSix fictional examples use a fixed clock.')
+    print('DeadlineBro | Can you break it?\nEight fictional examples use a fixed clock.')
     print('Engine:',status())
     results = check_examples()
     for (name,ok,output),(_,steps,_) in zip(results,CASES):
@@ -78,7 +82,7 @@ def play():
     rating = 'skip'
     if '--checks-only' not in sys.argv:
         print('\nYour turn. Use a made-up task. Try typing it the way you would text a friend.')
-        print('Example: Submit Network Theory assignment 2 by tomorrow at 5 pm')
+        print('Try: Renew insurance by 5 January, or Send client quote by EOD')
         print('Answer the bot, then type yes and pending. Type /finish to get your report.')
         print('This round uses the current time in India. Chat stays in memory.')
         print('Type /advance 5 to simulate five minutes. Reminders are checked on input.')

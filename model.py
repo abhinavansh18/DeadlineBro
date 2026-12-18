@@ -15,6 +15,8 @@ MONTH = r'(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(
 # starts its date at 20. Month names can still use whitespace.
 DATE = (rf'\b(?=\d{{1,2}}(?:st|nd|rd|th)?(?:[ /.-]+{MONTH}\b|[/.-]\d{{1,2}}[/.-]|\s+\d{{1,2}}\s+\d{{4}}\b))'
         rf'(\d{{1,2}})(?:st|nd|rd|th)?[ /.-]+({MONTH}|\d{{1,2}}),?[ /.-]+(\d{{4}}|\d{{2}})\b')
+ISO_DAY = r'\b\d{4}-\d{2}-\d{2}\b'
+SHORT_DAY = rf'\b\d{{1,2}}(?:st|nd|rd|th)?\s+{MONTH}\b(?!,?\s+\d{{4}}\b)'
 HOUR = r'\b(?:at|by)\s+(0?[1-9]|1[0-2])(?=\s*(?:[.!?,]?\s*$|tomorrow\b|today\b|on\b))'
 TIME = r'\b(\d{1,2})(?::(\d\d))?\s*(am|pm)\b|\b(\d{1,2}):(\d\d)\b'
 
@@ -94,6 +96,16 @@ def parse_day(value, today):
     distance = re.fullmatch(r'(?:in (\d{1,3}) days?|(\d{1,3}) days? from now)',word)
     if distance:
         return today + timedelta(days=int(distance[1] or distance[2]))
+    if re.fullmatch(ISO_DAY,word):
+        year,month,day = word.split('-')
+        value = f'{day}/{month}/{year}'
+    if re.fullmatch(SHORT_DAY,word,re.I):
+        for year in range(today.year,today.year+5):
+            try:
+                return parse_day(f'{word} {year}',today)
+            except ValueError:
+                continue
+        raise ValueError('Invalid calendar date.')
     match = re.fullmatch(DATE,value,re.I)
     if not match:
         raise ValueError('Use DD/MM/YY or DD/MM/YYYY, for example 20/12/26.')

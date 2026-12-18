@@ -4,7 +4,7 @@ import hybrid
 import re
 import sqlite3
 from datetime import datetime, timedelta
-from everyday import (FIELDS, academic, guidance, manual, normalize, relative_alarm,
+from everyday import (FIELDS, academic, everyday_context, guidance, manual, normalize, relative_alarm,
                       shared_day_cards, starts_task)
 from model import IST, TIME
 from campus import BATCH, campus_cards
@@ -219,6 +219,9 @@ class Bot:
                 return previews+f'\nReply {action}, save 1 or another number. Fill gaps with update ID.'
             if cards:
                 return self.preview(owner,cards[0],now,subjects)
+            if everyday_context(text) and not re.search(
+                    r'\b(?:cancelled|canceled|postponed|extended|rescheduled|do not)\b',text,re.I):
+                return self.preview(owner,manual(text,now),now,subjects)
             guarded = re.search(r'\b(cancel\w*|marks|results?|extended|postpon\w*)\b',text,re.I)
             fields,used = hybrid.resolve(text,now,subjects,academic(text,subjects) or guarded)
             preview = self.preview(owner,fields,now,subjects)
@@ -235,9 +238,10 @@ class Bot:
         questions = missing(fields)
         if fields['end']:
             questions.remove('day')
+        proposed = fields.pop('year_proposed',False)
         draft = Draft(fields,now,questions,subjects)
         self.drafts[owner] = draft
-        return draft.prompt()
+        return ('Please check the proposed year. ' if proposed else '')+draft.prompt()
 
     def save(self,owner,draft,now):
         f = draft.fields

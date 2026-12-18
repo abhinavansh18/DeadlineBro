@@ -1,10 +1,19 @@
 """Manual entry keeps the student's own words. Only explicit dates and times are removed."""
 import re
 from datetime import timedelta
-from model import HOUR, DATE, RELATIVE, TIME, TASK, SUBJECT, parse_clock, parse_day
+from model import ISO_DAY, SHORT_DAY, HOUR, DATE, RELATIVE, TIME, TASK, SUBJECT, parse_clock, parse_day
 
-WHEN = DATE + '|' + RELATIVE
+WHEN = '|'.join((ISO_DAY,DATE,SHORT_DAY,RELATIVE))
 FIELDS = {'subject':'subject','task':'task','date':'day','time':'clock'}
+
+
+def everyday_context(text):
+    # Work and personal nouns take precedence over ambiguous words like AI or lab.
+    return bool(re.search(
+        r'\b(?:client|invoice|proposal|insurance|dentist|clinic|hospital|doctor|'
+        r'appointment|rent|bill|passport|subscription|payroll|laptop|internal (?:review|meeting|audit))\b'
+        r'|^(?:book|collect|pick up|schedule)\b.*\blab (?:test|results?|reports?)\b',
+        text,re.I))
 
 
 def academic(text, known):
@@ -18,6 +27,11 @@ def academic(text, known):
 def manual(text,now):
     if re.search(r'\bby next week\b',text,re.I):
         raise ValueError('Please clarify the cutoff for "by next week".')
+    eod = re.search(r'\b(?:eod|end of (?:the )?day)\b',text,re.I)
+    if eod:
+        text = re.sub(r'\b(?:by\s+)?(?:eod|end of (?:the )?day)\b',' ',text,flags=re.I)
+        if not re.search(WHEN,text,re.I):
+            text += ' today'
     dates = list(re.finditer(WHEN,text,re.I))
     clocks = list(re.finditer(TIME,text,re.I))
     hours = list(re.finditer(HOUR,text,re.I))
@@ -40,11 +54,15 @@ def manual(text,now):
         fields['hour_hint'] = str(int(hours[0][1]))
     if dates:
         day = dates[0][0]
+        if re.fullmatch(SHORT_DAY,day,re.I):
+            fields['year_proposed'] = True
         if day.lower()=='next week':
             start = now.date()+timedelta(days=7-now.weekday())
             fields.update(day=str(start),end=str(start+timedelta(days=6)))
         else:
             fields['day'] = str(parse_day(day,now.date()))
+    if eod and not clocks:
+        fields['period_hint'] = 'end of day'
     if clocks:
         fields['clock'] = parse_clock(clocks[0][0])
     return fields

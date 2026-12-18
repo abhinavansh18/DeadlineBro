@@ -1,6 +1,6 @@
 # DeadlineBro
 
-**v0.1.0-beta.3** - Local preview - Python 3.13
+**v0.1.0-beta.4** - Local preview - Python 3.13
 
 Type a task or paste a notice, confirm the details and get reminders in your terminal. If you only know part of the deadline, save what you have and fill in the rest later.
 
@@ -8,16 +8,28 @@ This beta is a single-user simulator. It has no live WhatsApp connection or host
 
 ## Can you break DeadlineBro?
 
-**[Download the single-file challenge](https://github.com/abhinavansh18/DeadlineBro/releases/download/v0.1.0-beta.3/DeadlineBro.pyz)** - [Share a public result](https://github.com/abhinavansh18/DeadlineBro/issues/new?template=beta.md)
+**[Download the single-file challenge](https://github.com/abhinavansh18/DeadlineBro/releases/download/v0.1.0-beta.4/DeadlineBro.pyz)** - [Share a public result](https://github.com/abhinavansh18/DeadlineBro/issues/new?template=beta.md)
 
 1. With Python 3.13 installed, open a terminal in the download folder. No Git, Docker, account or extra packages needed to play.
 2. Run `python DeadlineBro.pyz` (Windows also supports `py DeadlineBro.pyz`, macOS/Linux commonly use `python3 DeadlineBro.pyz`).
-3. Watch six examples, then type a made-up task in your own words. Try correcting the bot. Type `/finish` and choose a rating.
+3. Watch eight examples, then type a made-up task in your own words. Try correcting the bot. Type `/finish` and choose a rating.
 4. Review the printed report. DM it to the LinkedIn post author or [open a public GitHub issue](https://github.com/abhinavansh18/DeadlineBro/issues/new?template=beta.md). A GitHub account is needed to post an issue. Tell me what you expected and what happened, using fictional details.
 
-The six checks use a fixed date. Your round uses current IST and checks reminders on input. Use /advance 5 to simulate five minutes or the full simulator for idle checks. The report contains the challenge version, engine status, OS family, Python version, built-in results and your rating. Your typed conversation is excluded. Nothing uploads automatically. The first run writes `deadlinebro-report.txt` in the current folder. On repeat runs copy the new terminal report because existing files are preserved.
+The eight checks use a fixed date. Your round uses current IST and checks reminders on input. Use /advance 5 to simulate five minutes or the full simulator for idle checks. The report contains the challenge version, engine status, OS family, Python version, built-in results and your rating. Your typed conversation is excluded. Nothing uploads automatically. The first run writes `deadlinebro-report.txt` in the current folder. On repeat runs copy the new terminal report because existing files are preserved.
 
 From a source checkout, use `python challenge.py` or rebuild the downloadable file with `python build_challenge.py`. Add `--checks-only` to the challenge command for a noninteractive run.
+
+## Work, home and personal deadlines
+
+| Try typing | What to check |
+| --- | --- |
+| Send client quote by EOD | Pick your own end-of-day time |
+| Renew home insurance by 5 January | Check the proposed year before saving |
+| Submit invoice by 2027-12-28 | ISO dates work as well as day-first dates |
+| Book lab test tomorrow at 8 am | No class or subject prompt |
+| Prepare AI project proposal Monday at 4 pm | The full task title stays visible |
+
+For everyday tasks, the bot suggests the next occurrence of a day and month without a year, including today. EOD without a date means today. Dates and times use IST. Type add followed by your task to bypass academic detection.
 
 ## Test the hybrid bot
 

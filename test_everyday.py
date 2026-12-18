@@ -129,3 +129,39 @@ class Everyday(unittest.TestCase):
 
     def test_number_in_title(self):
         self.assertIn('Pick up 6 books',self.say('Pick up 6 books tomorrow'))
+
+    def test_everyday_context_overrides_school_keywords(self):
+        for title in ['Book lab test','Collect lab results','Prepare AI project proposal',
+                      'Schedule internal review','Send client assignment brief','Update OS on laptop']:
+            preview = self.say(title+' tomorrow at 10 am')
+            self.assertIn(title+' | 19 Dec 2026 | 10:00',preview)
+            self.assertNotIn('[subject?]',preview)
+            self.say('cancel')
+
+    def test_year_rollover_and_confirmation(self):
+        preview = self.say('Renew insurance by 5 January')
+        self.assertIn('05 Jan 2027',preview)
+        self.assertIn('year',preview.lower())
+        self.assertEqual('Nothing pending.',self.say('pending'))
+        self.say('save')
+        self.assertIn('Renew insurance | 05 Jan 2027',self.say('pending'))
+
+    def test_invoice_dates(self):
+        self.assertIn('Submit invoice | 28 Dec 2026',self.say('Submit invoice by 2026-12-28'))
+        self.say('cancel')
+        self.assertIn('Pay electricity bill | 24 Dec 2026',self.say('Pay electricity bill by 24 December'))
+        self.say('cancel')
+        self.assertIn('Invalid calendar',self.say('Renew permit on 31 February'))
+
+    def test_date_reply(self):
+        self.say('Call clinic')
+        self.assertIn('05 Jan 2027',self.say('5 January'))
+        self.say('cancel')
+        self.say('Renew permit')
+        self.assertIn('05 Jan 2027',self.say('2027-01-05'))
+
+    def test_no_guessed_working_hours(self):
+        reply = self.say('Send client quote by EOD')
+        self.assertIn('18 Dec 2026',reply)
+        self.assertIn('Which time',reply)
+        self.assertIn('18:30',self.say('6:30 pm'))
