@@ -1,0 +1,383 @@
+{
+  "feature_version": 1,
+  "python": "3.13.7",
+  "corpus": {
+    "seed": 18122026,
+    "splits": {
+      "test": {
+        "entities": {
+          "ACTIVITY": 240,
+          "BATCH": 100,
+          "CODE": 60,
+          "CUTOFF": 40,
+          "DATE": 240,
+          "END": 100,
+          "NUMBER": 140,
+          "START": 140,
+          "SUBJECT": 120,
+          "VENUE": 40
+        },
+        "messages": 200,
+        "roles": {
+          "alternative": 40,
+          "change": 20,
+          "context": 40,
+          "deadline": 100,
+          "session": 120,
+          "task": 20
+        },
+        "sha256": "95150900ff44256ca4327165da68f10d8b5acee61bd1e5e3fdbdc8c8b99faad2",
+        "tokens": 4629
+      },
+      "train": {
+        "entities": {
+          "ACTIVITY": 1920,
+          "BATCH": 800,
+          "CODE": 445,
+          "CUTOFF": 320,
+          "DATE": 1973,
+          "END": 800,
+          "NUMBER": 1120,
+          "START": 1120,
+          "SUBJECT": 888,
+          "VENUE": 320
+        },
+        "messages": 1600,
+        "roles": {
+          "alternative": 320,
+          "change": 160,
+          "context": 320,
+          "deadline": 853,
+          "session": 960,
+          "task": 107
+        },
+        "sha256": "c36e5f7ca358cd27116a79764bdbfe5b6a80aac8370d33b233120b094bceb4ff",
+        "tokens": 31894
+      },
+      "validation": {
+        "entities": {
+          "ACTIVITY": 240,
+          "BATCH": 100,
+          "CODE": 45,
+          "CUTOFF": 40,
+          "DATE": 240,
+          "END": 100,
+          "NUMBER": 140,
+          "START": 140,
+          "SUBJECT": 115,
+          "VENUE": 40
+        },
+        "messages": 200,
+        "roles": {
+          "alternative": 40,
+          "change": 20,
+          "context": 40,
+          "deadline": 100,
+          "session": 120,
+          "task": 20
+        },
+        "sha256": "a7fb2daee501250271c37ffa593445b80974432fd0eaee862645943cffa64e66",
+        "tokens": 4501
+      }
+    },
+    "version": 1
+  },
+  "packages": {
+    "sklearn-crfsuite": "0.5.0",
+    "python-crfsuite": "0.9.12"
+  },
+  "params": {
+    "algorithm": "lbfgs",
+    "max_iterations": 80,
+    "all_possible_transitions": true
+  },
+  "trials": [
+    {
+      "c1": 0.1,
+      "c2": 0.1,
+      "size": 89256,
+      "validation": {
+        "hits": 1145,
+        "gold": 1200,
+        "predicted": 1208,
+        "precision": 0.9478476821192053,
+        "recall": 0.9541666666666667,
+        "f1": 0.9509966777408638,
+        "exact_messages": 116,
+        "messages": 200
+      }
+    },
+    {
+      "c1": 0.02,
+      "c2": 0.05,
+      "size": 123968,
+      "validation": {
+        "hits": 1144,
+        "gold": 1200,
+        "predicted": 1208,
+        "precision": 0.9470198675496688,
+        "recall": 0.9533333333333334,
+        "f1": 0.9501661129568106,
+        "exact_messages": 113,
+        "messages": 200
+      }
+    },
+    {
+      "c1": 0.3,
+      "c2": 0.2,
+      "size": 75352,
+      "validation": {
+        "hits": 1148,
+        "gold": 1200,
+        "predicted": 1205,
+        "precision": 0.9526970954356846,
+        "recall": 0.9566666666666667,
+        "f1": 0.9546777546777547,
+        "exact_messages": 117,
+        "messages": 200
+      }
+    }
+  ],
+  "selected": {
+    "c1": 0.3,
+    "c2": 0.2,
+    "size": 75352,
+    "validation": {
+      "hits": 1148,
+      "gold": 1200,
+      "predicted": 1205,
+      "precision": 0.9526970954356846,
+      "recall": 0.9566666666666667,
+      "f1": 0.9546777546777547,
+      "exact_messages": 117,
+      "messages": 200
+    }
+  },
+  "sha256": "4869e72df1e185f839f42f678e84868522d23f0bd751d4131370741f965604f0",
+  "test": {
+    "crf": {
+      "hits": 1202,
+      "gold": 1220,
+      "predicted": 1255,
+      "precision": 0.9577689243027888,
+      "recall": 0.9852459016393442,
+      "f1": 0.9713131313131314,
+      "exact_messages": 142,
+      "messages": 200
+    },
+    "baseline": {
+      "hits": 948,
+      "gold": 1220,
+      "predicted": 1416,
+      "precision": 0.6694915254237288,
+      "recall": 0.7770491803278688,
+      "f1": 0.7192716236722306,
+      "exact_messages": 60,
+      "messages": 200
+    },
+    "by_family": {
+      "alternative": {
+        "hits": 120,
+        "gold": 120,
+        "predicted": 120,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_messages": 20,
+        "messages": 20
+      },
+      "change": {
+        "hits": 100,
+        "gold": 100,
+        "predicted": 100,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_messages": 20,
+        "messages": 20
+      },
+      "context": {
+        "hits": 80,
+        "gold": 80,
+        "predicted": 100,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8888888888888888,
+        "exact_messages": 0,
+        "messages": 20
+      },
+      "deadline": {
+        "hits": 88,
+        "gold": 100,
+        "predicted": 95,
+        "precision": 0.9263157894736842,
+        "recall": 0.88,
+        "f1": 0.9025641025641026,
+        "exact_messages": 8,
+        "messages": 20
+      },
+      "incomplete": {
+        "hits": 60,
+        "gold": 60,
+        "predicted": 60,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_messages": 20,
+        "messages": 20
+      },
+      "mixed": {
+        "hits": 80,
+        "gold": 80,
+        "predicted": 80,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_messages": 20,
+        "messages": 20
+      },
+      "paired": {
+        "hits": 100,
+        "gold": 100,
+        "predicted": 120,
+        "precision": 0.8333333333333334,
+        "recall": 1.0,
+        "f1": 0.9090909090909091,
+        "exact_messages": 0,
+        "messages": 20
+      },
+      "registration": {
+        "hits": 114,
+        "gold": 120,
+        "predicted": 120,
+        "precision": 0.95,
+        "recall": 0.95,
+        "f1": 0.95,
+        "exact_messages": 14,
+        "messages": 20
+      },
+      "schedule": {
+        "hits": 320,
+        "gold": 320,
+        "predicted": 320,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_messages": 20,
+        "messages": 20
+      },
+      "session": {
+        "hits": 140,
+        "gold": 140,
+        "predicted": 140,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_messages": 20,
+        "messages": 20
+      }
+    },
+    "by_entity": {
+      "ACTIVITY": {
+        "hits": 234,
+        "gold": 240,
+        "predicted": 280,
+        "precision": 0.8357142857142857,
+        "recall": 0.975,
+        "f1": 0.9,
+        "exact_messages": 154,
+        "messages": 200
+      },
+      "BATCH": {
+        "hits": 100,
+        "gold": 100,
+        "predicted": 100,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_messages": 200,
+        "messages": 200
+      },
+      "CODE": {
+        "hits": 60,
+        "gold": 60,
+        "predicted": 60,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_messages": 200,
+        "messages": 200
+      },
+      "CUTOFF": {
+        "hits": 28,
+        "gold": 40,
+        "predicted": 28,
+        "precision": 1.0,
+        "recall": 0.7,
+        "f1": 0.8235294117647058,
+        "exact_messages": 188,
+        "messages": 200
+      },
+      "DATE": {
+        "hits": 240,
+        "gold": 240,
+        "predicted": 240,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_messages": 200,
+        "messages": 200
+      },
+      "END": {
+        "hits": 100,
+        "gold": 100,
+        "predicted": 100,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_messages": 200,
+        "messages": 200
+      },
+      "NUMBER": {
+        "hits": 140,
+        "gold": 140,
+        "predicted": 142,
+        "precision": 0.9859154929577465,
+        "recall": 1.0,
+        "f1": 0.9929078014184397,
+        "exact_messages": 198,
+        "messages": 200
+      },
+      "START": {
+        "hits": 140,
+        "gold": 140,
+        "predicted": 140,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_messages": 200,
+        "messages": 200
+      },
+      "SUBJECT": {
+        "hits": 120,
+        "gold": 120,
+        "predicted": 125,
+        "precision": 0.96,
+        "recall": 1.0,
+        "f1": 0.9795918367346939,
+        "exact_messages": 195,
+        "messages": 200
+      },
+      "VENUE": {
+        "hits": 40,
+        "gold": 40,
+        "predicted": 40,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_messages": 200,
+        "messages": 200
+      }
+    }
+  }
+}

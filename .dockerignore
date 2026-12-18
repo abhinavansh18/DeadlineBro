@@ -1,0 +1,11 @@
+*
+!bot.py
+!everyday.py
+!runtime.py
+!workflow.py
+!campus.py
+!simulator.py
+!model.py
+!intent.json
+!test_*.py
+!Dockerfile

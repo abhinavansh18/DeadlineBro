@@ -1,0 +1,12 @@
+*.sqlite3*
+__pycache__/
+.venv/
+.env
+campus.local.json
+ml/*.local.json*
+.env.*
+*.db
+*.db-*
+*.log
+*.local.*
+ml/synthetic-v1/*.jsonl

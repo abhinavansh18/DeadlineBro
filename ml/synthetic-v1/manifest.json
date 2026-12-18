@@ -1,0 +1,81 @@
+{
+  "seed": 18122026,
+  "splits": {
+    "test": {
+      "entities": {
+        "ACTIVITY": 240,
+        "BATCH": 100,
+        "CODE": 60,
+        "CUTOFF": 40,
+        "DATE": 240,
+        "END": 100,
+        "NUMBER": 140,
+        "START": 140,
+        "SUBJECT": 120,
+        "VENUE": 40
+      },
+      "messages": 200,
+      "roles": {
+        "alternative": 40,
+        "change": 20,
+        "context": 40,
+        "deadline": 100,
+        "session": 120,
+        "task": 20
+      },
+      "sha256": "95150900ff44256ca4327165da68f10d8b5acee61bd1e5e3fdbdc8c8b99faad2",
+      "tokens": 4629
+    },
+    "train": {
+      "entities": {
+        "ACTIVITY": 1920,
+        "BATCH": 800,
+        "CODE": 445,
+        "CUTOFF": 320,
+        "DATE": 1973,
+        "END": 800,
+        "NUMBER": 1120,
+        "START": 1120,
+        "SUBJECT": 888,
+        "VENUE": 320
+      },
+      "messages": 1600,
+      "roles": {
+        "alternative": 320,
+        "change": 160,
+        "context": 320,
+        "deadline": 853,
+        "session": 960,
+        "task": 107
+      },
+      "sha256": "c36e5f7ca358cd27116a79764bdbfe5b6a80aac8370d33b233120b094bceb4ff",
+      "tokens": 31894
+    },
+    "validation": {
+      "entities": {
+        "ACTIVITY": 240,
+        "BATCH": 100,
+        "CODE": 45,
+        "CUTOFF": 40,
+        "DATE": 240,
+        "END": 100,
+        "NUMBER": 140,
+        "START": 140,
+        "SUBJECT": 115,
+        "VENUE": 40
+      },
+      "messages": 200,
+      "roles": {
+        "alternative": 40,
+        "change": 20,
+        "context": 40,
+        "deadline": 100,
+        "session": 120,
+        "task": 20
+      },
+      "sha256": "a7fb2daee501250271c37ffa593445b80974432fd0eaee862645943cffa64e66",
+      "tokens": 4501
+    }
+  },
+  "version": 1
+}

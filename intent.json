@@ -1,0 +1,32 @@
+[
+  {
+    "announced": 24,
+    "cancelled": 24,
+    "completed": 24,
+    "date": 120,
+    "marks": 24,
+    "on": 72,
+    "released": 24,
+    "results": 24,
+    "shared": 24,
+    "solutions": 24,
+    "subject": 120,
+    "task": 120
+  },
+  {
+    "be": 24,
+    "by": 24,
+    "date": 120,
+    "deadline": 24,
+    "due": 24,
+    "for": 24,
+    "held": 24,
+    "is": 24,
+    "on": 48,
+    "scheduled": 24,
+    "subject": 120,
+    "submit": 24,
+    "task": 120,
+    "will": 24
+  }
+]
