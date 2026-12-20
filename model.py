@@ -17,7 +17,6 @@ DATE = (rf'\b(?=\d{{1,2}}(?:st|nd|rd|th)?(?:[ /.-]+{MONTH}\b|[/.-]\d{{1,2}}[/.-]
         rf'(\d{{1,2}})(?:st|nd|rd|th)?[ /.-]+({MONTH}|\d{{1,2}}),?[ /.-]+(\d{{4}}|\d{{2}})\b')
 ISO_DAY = r'\b\d{4}-\d{2}-\d{2}\b'
 SHORT_DAY = rf'\b\d{{1,2}}(?:st|nd|rd|th)?\s+{MONTH}\b(?!,?\s+\d{{4}}\b)'
-HOUR = r'\b(?:at|by)\s+(0?[1-9]|1[0-2])(?=\s*(?:[.!?,]?\s*$|tomorrow\b|today\b|on\b))'
 TIME = r'\b(\d{1,2})(?::(\d\d))?\s*(am|pm)\b|\b(\d{1,2}):(\d\d)\b'
 
 
@@ -83,6 +82,8 @@ WEEKDAYS = 'monday tuesday wednesday thursday friday saturday sunday'.split()
 RELATIVE = (r'\b(?:day after tomorrow|today|tomorrow|tmrw|tmr|next week|'
             r'in \d{1,3} days?|\d{1,3} days? from now|(?:this )?(?:'
             + '|'.join(WEEKDAYS) + r'))\b')
+HOUR = (r'\b(?:at|by)\s+(0?[1-9]|1[0-2])'
+        r'(?=\s*(?:[.!?,]?\s*$|on\b|' + RELATIVE + r'))')
 
 
 def parse_day(value, today):

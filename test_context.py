@@ -20,6 +20,13 @@ class Context(unittest.TestCase):
         self.say('yes')
         self.assertIn('Call mom',self.say('today'))
 
+    def test_hour_before_weekday(self):
+        reply = self.say('Pay rent by 6 Saturday')
+        self.assertIn('Pay rent | 19 Dec', reply)
+        self.assertIn('6 AM', reply)
+        self.assertIn('6 PM', reply)
+        self.assertIn('18:00', self.say('PM'))
+
     def test_both(self):
         self.say('Finalize IA marks for DSDV today, submit Assignment 1 and 2')
         self.assertEqual(2,self.say('both').count('Saved'))
