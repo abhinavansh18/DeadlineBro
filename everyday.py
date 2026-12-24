@@ -25,6 +25,7 @@ def academic(text, known):
 
 
 def manual(text,now):
+    text = re.sub(r'\b(at|by)\s+noon\b',r'\1 12 pm',text,flags=re.I)
     if re.search(r'\bby next week\b',text,re.I):
         raise ValueError('Please clarify the cutoff for "by next week".')
     eod = re.search(r'\b(?:eod|end of (?:the )?day)\b',text,re.I)

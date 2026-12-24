@@ -33,6 +33,8 @@ For everyday tasks, the bot suggests the next occurrence of a day and month with
 
 ## Test the hybrid bot
 
+In the source version, "Send client proposal tomorrow at noon" previews 12:00 IST and waits for confirmation. "By noon" works too.
+
 In the source version, try "Pay rent by 6 Saturday". The bot asks you to choose AM or PM before confirming.
 
 Type `engine` to check that the trained CRF model loaded. Try this fictional notice.
