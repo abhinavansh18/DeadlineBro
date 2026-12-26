@@ -20,6 +20,11 @@ class Context(unittest.TestCase):
         self.say('yes')
         self.assertIn('Call mom',self.say('today'))
 
+    def test_assignment_noon(self):
+        reply = self.say('Submit DBMS assignment tomorrow at noon')
+        self.assertIn('DBMS assignment | 19 Dec 2026 | 12:00', reply)
+        self.assertIn('Saved', self.say('yes'))
+
     def test_midday_review(self):
         reply = self.say('Pick up groceries tomorrow by midday')
         self.assertIn('Review: Pick up groceries | 19 Dec 2026 | 12:00', reply)

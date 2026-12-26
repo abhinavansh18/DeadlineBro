@@ -24,8 +24,12 @@ def academic(text, known):
     return False
 
 
+def normalize_noon(text):
+    return re.sub(r'\b(at|by)\s+(?:noon|midday)\b',r'\1 12 pm',text,flags=re.I)
+
+
 def manual(text,now):
-    text = re.sub(r'\b(at|by)\s+(?:noon|midday)\b',r'\1 12 pm',text,flags=re.I)
+    text = normalize_noon(text)
     if re.search(r'\bby next week\b',text,re.I):
         raise ValueError('Please clarify the cutoff for "by next week".')
     eod = re.search(r'\b(?:eod|end of (?:the )?day)\b',text,re.I)
@@ -78,6 +82,7 @@ def starts_task(text):
 
 
 def normalize(text):
+    text = normalize_noon(text)
     # In a forward-looking instruction "kal" is a proposed tomorrow, always previewed.
     if re.search(r'\b(?:karna|submit|baje)\b',text,re.I):
         text = re.sub(r'\bkal\b','tomorrow',text,flags=re.I)
