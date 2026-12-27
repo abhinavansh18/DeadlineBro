@@ -2,16 +2,15 @@
 import re
 from pathlib import Path
 if __package__:
-    from .annotate import TOKEN
+    from .annotate import tokenize as iter_tokens
 else:
-    from annotate import TOKEN
+    from annotate import tokenize as iter_tokens
 
 MODEL = Path(__file__).with_name('deadline-v1.crfsuite')
 
 
 def tokens(text):
-    return [dict(text=m[0],start=m.start(),end=m.end(),
-                 line=text.count('\n',0,m.start())+1) for m in TOKEN.finditer(text)]
+    return list(iter_tokens(text))
 
 
 def features(row):

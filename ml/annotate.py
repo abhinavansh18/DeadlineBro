@@ -11,15 +11,30 @@ LABELS = set('ACTIVITY SUBJECT CODE DATE START END CUTOFF VENUE BATCH NUMBER'.sp
 ROLES = set('session deadline alternative change task context'.split())
 
 
+def tokenize(text):
+    line = 1
+    previous = 0
+    for match in TOKEN.finditer(text):
+        line += text.count('\n', previous, match.start())
+        yield dict(text=match[0], start=match.start(), end=match.end(), line=line)
+        previous = match.end()
+
+
 def convert(text, spec):
-    tokens = [dict(text=m[0],start=m.start(),end=m.end(),tag='O',
-                   line=text.count('\n',0,m.start())+1) for m in TOKEN.finditer(text)]
+    tokens = [dict(token, tag='O') for token in tokenize(text)]
+    cursor = 0
     spans = spec['spans']
     previous = 0
     for idx,(label,start,end) in enumerate(spans):
         if label not in LABELS or not previous <= start < end <= len(text):
             raise ValueError(f'Bad span {idx}')
-        inside = [tok for tok in tokens if start <= tok['start'] and tok['end'] <= end]
+        # Valid spans are ordered and disjoint, so a token is visited at most once.
+        while cursor < len(tokens) and tokens[cursor]['start'] < start:
+            cursor += 1
+        first = cursor
+        while cursor < len(tokens) and tokens[cursor]['end'] <= end:
+            cursor += 1
+        inside = tokens[first:cursor]
         if not inside or inside[0]['start']!=start or inside[-1]['end']!=end:
             raise ValueError(f'Span {idx} cuts a token')
         for pos,tok in enumerate(inside):
