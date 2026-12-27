@@ -37,3 +37,16 @@ class Labels(unittest.TestCase):
         self.spec['events'][0].append(3)
         with self.assertRaises(ValueError):
             convert(self.text,self.spec)
+
+    def test_multiline_offsets_and_unlabelled_gaps(self):
+        text = '\nLab\r\n\nextra 9:30'
+        spec = dict(spans=[['ACTIVITY',1,4], ['START',13,17]], events=[['session',0,1]])
+        rows = convert(text, spec)
+        self.assertEqual([(r['text'], r['line'], r['tag']) for r in rows],
+                         [('Lab',2,'B-ACTIVITY'), ('extra',4,'O'), ('9:30',4,'B-START')])
+        self.assertEqual([text[r['start']:r['end']] for r in rows], ['Lab','extra','9:30'])
+
+    def test_start_inside_token_is_rejected(self):
+        self.spec['spans'][0][1] = 1
+        with self.assertRaises(ValueError):
+            convert(self.text, self.spec)
